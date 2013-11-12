@@ -25,6 +25,16 @@ This event fires when the topic of a channel is changed.
 
 Arguments: `actor` (a `User` indicated who set the topic), `channel` (a `Channel`), `topic` (the topic, as a string).
 
+#### `MODE`
+This event fires when a mode change occurs (both channel and user modes). For channel modes (including modes that involve a user, e.g. `+o`), `target` will be a `Chanel` object. For user modes, `target` will be a `User`.
+
+Arguments:
+ * `actor`, a string specifying who or what set the mode.
+ * `target`, either a `User` or `Channel` indicating where the mode was set.
+ * `op`, either `'+'` or `'-'` depending on whether the mode was added or removed.
+ * `mode`, the letter of the mode that was set.
+ * `argument`, either `None` for modes which don't take an argument, or the string argument.
+
 ## Network events
 
 These events are mostly used internally by KitnIRC, but you can also hook into them if you have a specific need. In most cases, however, you shouldn't need to worry about them.
