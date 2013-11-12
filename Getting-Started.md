@@ -38,4 +38,4 @@ A `Client` uses a handful of other classes to encapsulate certain types of data 
 
 `Host` instances tend to contain one or more `Channel` instances in their `.channels` property; `Channel` instances tend to contain one or more `User` instances in their `.members` property.
 
-In almost all cases, you should treat the data stored in these classes as **read-only**. The values are set automatically by KitnIRC as it keeps track of the state of the connection.
+In almost all cases, you should treat the data stored in these classes as **read-only**. The values are set automatically by KitnIRC as it keeps track of the state of the connection, and modifying them manually may result in incorrect or duplicate entries.
