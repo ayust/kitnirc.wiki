@@ -66,3 +66,19 @@ Let's break this down a bit:
 #### Starting the `Controller`
 
 After specifying configuration but before calling the `Client` instance's `.connect()` method, you'll need to call the `.start()` method on the `Controller` instance. This will first load the modules from the specified configuration, and then call each `Module` instance's `.start()` method allow them to run any startup and initialization logic they may have. (Even if you don't specify any configuration load modules manually, you still need to call `.start()` on the `Controller` so that it will pass along events.)
+
+### Creating your own `Module`
+
+A KitnIRC module is a Python package that contains two things:
+
+ 1. A class definition that subclasses from `kitnirc.modular.Module`.
+ 2. A top-level variable named `module` which contains that class definition.
+
+In other words, the simplest KitnIRC module in the world looks about like this:
+
+    from kitnirc.modular import Module
+
+    class FooModule(Module):
+        pass
+
+    module = FooModule
