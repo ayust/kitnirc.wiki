@@ -100,4 +100,4 @@ There's another even easier way to specify event handlers in a module: use the `
 
 You can customize your module's startup process by overriding its `.start()` method. This method is called by the `Controller` and passed a single argument `reloading`, which is set to `False` if the module is starting for the first time within this `Controller`, or `True` if it is starting up after having been reloaded by the `Controller`.
 
-If you do override this method, make sure to call the base class version as well via `super(YourModuleName, self).start(*args, **kwargs)`.
+If you do override this method, make sure to call the parent version as well via `super(YourModuleName, self).start(*args, **kwargs)`.
