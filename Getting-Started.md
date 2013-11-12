@@ -60,5 +60,5 @@ While it's possible to create a `Controller` without specifying a configuration 
 Let's break this down a bit:
 
  * The `[modules]` line defines a *section* of the configuration - in this case, the particular section that the `Controller` looks for to determine which modules to load.
- * The key `kitnirc.contrib.healthcheck` is the Python import path for the package of the module we want to load.
+ * The key [`kitnirc.contrib.healthcheck`](https://github.com/ayust/kitnirc/blob/master/kitnirc/contrib/healthcheck.py) is the Python import path for the package of the module we want to load.
  * The value `1` is simply a number that allows us to specify a consistent order in which to load modules, even if the configuration file's lines get reordered. Modules with lower numbers will always be loaded before modules with higher numbers. More than one module may have the same number.
