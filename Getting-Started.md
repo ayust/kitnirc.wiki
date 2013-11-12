@@ -26,7 +26,7 @@ A given `Client` has a set of event handlers to which it will dispatch events ba
 
 You can add a new handler for a given event by calling the `add_handler` method on a `Client` instance, passing it the name of the event and a function to call when that event is triggered. Event handler functions are called with the `Client` instance that raised the event as their first argument, followed by zero or more additional arguments depending on which event they are handling. (To look up the exact arguments passed for a given event, see the `COMMAND PARSERS` section of [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py).)
 
-If more than one handler is added for the same event, they will be called in the order in which they were added. If a handler returns a value that is boolean true, no further handlers will be called for that event.
+If more than one handler is added for the same event, they will be called in the order in which they were added. If a handler returns a value that is boolean true, no further handlers will be called for that event. Event handlers are blocking, so if they need to do any significant amount of work they should probably spawn off a background thread to do the actual work while the handler itself returns quickly.
 
 ### Sending commands
 
