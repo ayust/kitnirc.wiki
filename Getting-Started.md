@@ -2,4 +2,7 @@ Welcome! This page is designed for someone who has never used KitnIRC before and
 
 ## Overall Structure
 
-KitnIRC has two major components: the `Client`, which handles the IRC protocol communications with the server (and can be used on its own if you just want a wrapper around IRC commands and messages), and the `Controller`, which provides a system for building independent modules that can interact with the IRC server.
+KitnIRC has two major components:
+
+ * The `Client`, which handles the IRC protocol communications with the server (and can be used on its own if you just want a wrapper around IRC commands and messages).
+ * The `Controller`, which provides a system for building independent modules that can interact with the IRC server.
