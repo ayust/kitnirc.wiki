@@ -62,3 +62,7 @@ Let's break this down a bit:
  * The `[modules]` line defines a *section* of the configuration - in this case, the particular section that the `Controller` looks for to determine which modules to load.
  * The key [`kitnirc.contrib.healthcheck`](https://github.com/ayust/kitnirc/blob/master/kitnirc/contrib/healthcheck.py) is the Python import path for the package of the module we want to load. (Module packages can be located anywhere from which Python is able to `import`.)
  * The value `1` is simply a number that allows us to specify a consistent order in which to load modules, even if the configuration file's lines get reordered. Modules with lower numbers will always be loaded before modules with higher numbers. More than one module may have the same number.
+
+#### Starting the `Controller`
+
+After specifying configuration but before calling the `Client` instance's `.connect()` method, you'll need to call the `.start()` method on the `Controller` instance. This will first load the modules from the specified configuration, and then call each `Module` instance's `.start()` method allow them to run any startup and initialization logic they may have. (Even if you don't specify any configuration load modules manually, you still need to call `.start()` on the `Controller` so that it will pass along events.)
