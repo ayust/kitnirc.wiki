@@ -7,11 +7,11 @@ KitnIRC has two major components:
  * The `Client`, which handles the IRC protocol communications with the server (and can be used on its own if you just want a wrapper around IRC commands and messages).
  * The `Controller`, which provides a system for building independent modules that can interact with the IRC server.
 
-### The IRC `Client`
+## The IRC `Client`
 
 The `kitnirc.client.Client` object represents a single IRC connection.
 
-#### Creating a connection
+### Creating a connection
 To create a working connection, 3 steps are necessary:
 
  1. Instantiate a `Client` object, passing it the host (and optionally, port - default 6667) of the IRC server.
@@ -20,7 +20,7 @@ To create a working connection, 3 steps are necessary:
 
 `.run()` will continue blocking until the connection is broken, either by the server, network issues, or calling `.disconnect()`.
 
-#### Handling incoming events
+### Handling incoming events
 
 A given `Client` has a set of event handlers to which it will dispatch events based on communications with the IRC server - for instance, the `WELCOME` event is dispatched once the client has joined the IRC server as a valid user. A list of client events can be found in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) - look for the definition of `self.event_handlers`. *(Note that these are NOT the same as the raw IRC events specified by the RFC and listed in `events.py` for internal use by KitnIRC, though many of them have 1:1 mappings.)*
 
@@ -28,13 +28,13 @@ You can add a new handler for a given event by calling the `add_handler` method 
 
 If more than one handler is added for the same event, they will be called in the order in which they were added. If a handler returns a value that is boolean true, no further handlers will be called for that event.
 
-#### Sending commands
+### Sending commands
 
 `Client` also provides a number of methods for sending commands to the IRC server. The most bare-bones of these is `.send()`, which simply sends a raw line to the server. It will take any number of arguments and automatically join them together with spaces and add a newline at the end before sending the line to the server. (As a sanity check, it will raise an exception if your arguments contain any newlines.)
 
 Other methods include most of the common actions you'd expect an IRC bot to do - `.nick()` attempts to change the client's nickname, `.msg()` sends a message to a channel or user, and so on. You can find the full set in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) below the definition of the `.send()` method; all of them have docstrings describing their function.
 
-#### Entity classes
+### Entity classes
 
 A `Client` uses a handful of other classes to encapsulate certain types of data and provide utility functions related to that data. For instance, the `kitnirc.user.User` instance represents an individual user entity, a `kitnirc.client.Channel` instance represents a channel, and a `kitnirc.client.Host` instance represents a server.
 
@@ -42,15 +42,15 @@ A `Client` uses a handful of other classes to encapsulate certain types of data 
 
 In almost all cases, you should treat the data stored in these classes as **read-only**. The values are set automatically by KitnIRC as it keeps track of the state of the connection, and modifying them manually may result in incorrect or duplicate entries.
 
-### The Module `Controller`
+## The Module `Controller`
 
 The `kitnirc.modular.Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection.
 
-#### Creating a `Controller`
+### Creating a `Controller`
 
 A `Controller` is instantiated by passing it a `Client` instance (and usually, a path to a configuration file). Typically the `Controller` is created after the `Client` is created, but before the client's `.connect()` method is called. This ensures that the `Controller` can properly hook into the `Client` object before any IRC events start flowing.
 
-#### Configuration files
+### Configuration files
 
 While it's possible to create a `Controller` without specifying a configuration file, this results in an empty controller with no modules loaded by default. KitnIRC will automatically load any modules you list in the configuration file, which is in [`ConfigParser`](http://docs.python.org/2/library/configparser.html) format. A simple configuration file might look like this:
 
@@ -63,11 +63,11 @@ Let's break this down a bit:
  * The key [`kitnirc.contrib.healthcheck`](https://github.com/ayust/kitnirc/blob/master/kitnirc/contrib/healthcheck.py) is the Python import path for the package of the module we want to load. (Module packages can be located anywhere from which Python is able to `import`.)
  * The value `1` is simply a number that allows us to specify a consistent order in which to load modules, even if the configuration file's lines get reordered. Modules with lower numbers will always be loaded before modules with higher numbers. More than one module may have the same number.
 
-#### Starting the `Controller`
+### Starting the `Controller`
 
 After specifying configuration but before calling the `Client` instance's `.connect()` method, you'll need to call the `.start()` method on the `Controller` instance. This will first load the modules from the specified configuration, and then call each `Module` instance's `.start()` method allow them to run any startup and initialization logic they may have. (Even if you don't specify any configuration load modules manually, you still need to call `.start()` on the `Controller` so that it will pass along events.)
 
-### Creating your own `Module`
+## Creating your own `Module`
 
 A KitnIRC module is a Python package that contains two things:
 
