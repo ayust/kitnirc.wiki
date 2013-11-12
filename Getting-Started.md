@@ -9,7 +9,10 @@ KitnIRC has two major components:
 
 ### The IRC `Client`
 
-The `kitnirc.client.Client` object represents a single IRC connection. To create a working connection, 3 steps are necessary:
+The `kitnirc.client.Client` object represents a single IRC connection.
+
+#### Creating a connection
+To create a working connection, 3 steps are necessary:
 
  1. Instantiate a `Client` object, passing it the host (and optionally, port - default 6667) of the IRC server.
  2. Call the `.connect()` method of the `Client` object, passing it the nick you want to use.
@@ -17,9 +20,13 @@ The `kitnirc.client.Client` object represents a single IRC connection. To create
 
 `.run()` will continue blocking until the connection is broken, either by the server, network issues, or calling `.disconnect()`.
 
+#### Handling incoming events
+
 A given `Client` has a set of event handlers to which it will dispatch events based on communications with the IRC server - for instance, the `WELCOME` event is dispatched once the client has joined the IRC server as a valid user. (A list of events can be found in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) - look for the definition of `self.event_handlers`).
 
 You can add a new handler for a given event by calling the `add_handler` method on a `Client` instance, passing it the name of the event and a function to call when that event is triggered. Event handler functions are called with the `Client` instance that raised the event as their first argument, followed by zero or more additional arguments depending on which event they are handling. (To look up the exact arguments passed for a given event, see the `COMMAND PARSERS` section of [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py).)
+
+#### Sending commands
 
 `Client` also provides a number of methods for sending commands to the IRC server. The most bare-bones of these is `.send()`, which simply sends a raw line to the server. It will take any number of arguments and automatically join them together with spaces and add a newline at the end before sending the line to the server. (As a sanity check, it will raise an exception if your arguments contain any newlines.)
 
