@@ -45,7 +45,7 @@ This even fires whenever a user joins a channel.
 
 Arguments: `actor` (the `User` who joined), `channel` (the `Channel` that was joined).
 
-#### `JOIN`
+#### `PART`
 This even fires whenever a user parts a channel.
 
 Arguments: `actor` (the `User` who parted), `channel` (the `Channel` they left), `message` (the parting message as a string, or an empty string if none).
