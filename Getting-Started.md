@@ -63,7 +63,7 @@ Let's break this down a bit:
  * The key [`kitnirc.contrib.healthcheck`](https://github.com/ayust/kitnirc/blob/master/kitnirc/contrib/healthcheck.py) is the Python import path for the package of the module we want to load. (Module packages can be located anywhere from which Python is able to `import`.)
  * The value `1` is simply a number that allows us to specify a consistent order in which to load modules, even if the configuration file's lines get reordered. Modules with lower numbers will always be loaded before modules with higher numbers. More than one module may have the same number.
 
-The `Controller` will only pay attention to certain sections within the specified configuration file(s). Feel free to use the same files to store other kinds of configuration for different parts of your program (e.g. server connection information, user credentials, etc).
+The `Controller` will only pay attention to the `[modules]` section within the specified configuration file(s). Feel free to use the same file(s) to store other kinds of configuration for different parts of your program (e.g. server connection information, user credentials, etc) in separate sections.
 
 ### Starting the `Controller`
 
