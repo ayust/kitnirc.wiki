@@ -22,7 +22,7 @@ To create a working connection, 3 steps are necessary:
 
 #### Handling incoming events
 
-A given `Client` has a set of event handlers to which it will dispatch events based on communications with the IRC server - for instance, the `WELCOME` event is dispatched once the client has joined the IRC server as a valid user. (A list of events can be found in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) - look for the definition of `self.event_handlers`).
+A given `Client` has a set of event handlers to which it will dispatch events based on communications with the IRC server - for instance, the `WELCOME` event is dispatched once the client has joined the IRC server as a valid user. A list of client events can be found in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) - look for the definition of `self.event_handlers`. *(Note that these are NOT the same as the raw IRC events specified by the RFC and listed in `events.py` for internal use by KitnIRC, though many of them have 1:1 mappings.)*
 
 You can add a new handler for a given event by calling the `add_handler` method on a `Client` instance, passing it the name of the event and a function to call when that event is triggered. Event handler functions are called with the `Client` instance that raised the event as their first argument, followed by zero or more additional arguments depending on which event they are handling. (To look up the exact arguments passed for a given event, see the `COMMAND PARSERS` section of [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py).)
 
@@ -45,3 +45,4 @@ In almost all cases, you should treat the data stored in these classes as **read
 ### The Module `Controller`
 
 The `Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection.
+
