@@ -1,4 +1,8 @@
-KitnIRC uses an event system to run code when certain things occur. These events specific to KitnIRC but often linked to corresponding IRC events. There are two types of events that KitnIRC uses: low-level network events, and high-level logical events.
+KitnIRC uses an event system to run code when certain things occur. These events specific to KitnIRC but often linked to corresponding IRC events. There are two types of events that KitnIRC uses: high-level logical events, and low-level network events.
+
+## Logical events
+
+These events are the bread and butter of KitnIRC. They represent the kinds of things to which a typical IRC-using application might want to respond.
 
 ## Network events
 
@@ -15,5 +19,3 @@ This event fires every time a complete line of IRC protocol traffic is received,
 
 #### RAWLNE
 This event fires any time a complete line of IRC protocol traffic is received and KitnIRC doesn't have any defined way to handle it (for instance, if the IRC server implements a superset of the standard IRC features, the extra functionality probably won't be handled by KitnIRC). You can listen for this event to write your own handlers for these responses, up to and including dispatching your own events.
-
-## Logical events
