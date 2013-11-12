@@ -82,3 +82,20 @@ In other words, the simplest KitnIRC module in the world looks about like this:
         pass
 
     module = FooModule
+
+Of course, that module wouldn't actually *do* much. In order to give a module functionality, you'll need to add code that either runs when the module is started or runs when an event is received (or both).
+
+### Handling events in modules
+
+Handling events in a module works very similarly to handling them directly from a `Client`. The `Module` interface provides its own `.add_handler()` method, which works identically to the `Client` method of the same name (except for the caveat that a `Module` may only specify a single handler for a given event).
+
+There's another even easier way to specify event handlers in a module: use the `Module.handle()` decorator:
+
+    class FooModule(Module):
+        @Module.handle("WELCOME")
+        def join_some_channels(self, client):
+            client.join("#somechannel")
+
+### Running startup logic in a module
+
+You can customize your module's startup process by overriding its `.start()` method. This method is called by the `Controller` and passed a single argument `reloading`, which is set to `False` if the module is starting for the first time within this `Controller`, or `True` if it is starting up after having been reloaded by the `Controller`.
