@@ -18,6 +18,8 @@ This event fires when the entire text of the server's Message of the Day has bee
 
 Arguments: `motd` (the full text of the MOTD as a single string).
 
+### Channel-related events
+
 #### `TOPIC`
 This event fires when the topic of a channel is changed.
 
