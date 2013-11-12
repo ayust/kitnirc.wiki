@@ -11,6 +11,11 @@ This event fires when KitnIRC has successfully connected to the IRC server and i
 
 Arguments: `hostmask` (your hostmask as perceived by the IRC network).
 
+#### Informational events
+This event fires when the entire text of the server's Message of the Day has been received. Servers often send their MOTDs automatically upon connection, and also in response to an MOTD command.
+
+Arguments: `motd` (the full text of the MOTD as a single string).
+
 ## Network events
 
 These events are mostly used internally by KitnIRC, but you can also hook into them if you have a specific need. In most cases, however, you shouldn't need to worry about them.
