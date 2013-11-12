@@ -4,6 +4,13 @@ KitnIRC uses an event system to run code when certain things occur. These events
 
 These events are the bread and butter of KitnIRC. They represent the kinds of things to which a typical IRC-using application might want to respond.
 
+### Connection-related events
+
+#### `WELCOME`
+This event fires when KitnIRC has successfully connected to the IRC server and is considered "on the network" - specifically, it's triggered by the `RPL_WELCOME` response from the server.
+
+Arguments: `hostmask` (your hostmask as perceived by the IRC network)
+
 ## Network events
 
 These events are mostly used internally by KitnIRC, but you can also hook into them if you have a specific need. In most cases, however, you shouldn't need to worry about them.
