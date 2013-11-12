@@ -18,7 +18,7 @@ This event fires when the entire text of the server's Message of the Day has bee
 
 Arguments: `motd` (the full text of the MOTD as a single string).
 
-### Channel-related events
+### User/Channel-related events
 
 #### `TOPIC`
 This event fires when the topic of a channel is changed.
@@ -34,6 +34,11 @@ Arguments:
  * `op`, either `'+'` or `'-'` depending on whether the mode was added or removed.
  * `mode`, the letter of the mode that was set.
  * `argument`, either `None` for modes which don't take an argument, or the string argument.
+
+#### `MEMBERS`
+This event fires whenever the member list of a channel changes (regardless of the cause - joins, parts, quits, and kicks all trigger this in addition to a more specific event).
+
+Arguments: `channel` (the channel for which the member list changed, as a `Channel` object)
 
 ## Network events
 
