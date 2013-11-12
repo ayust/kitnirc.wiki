@@ -1,1 +1,1 @@
-Welcome to the kitnirc wiki!
+For those new to KitnIRC, see [[Getting Started]].
