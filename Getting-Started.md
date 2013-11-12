@@ -109,3 +109,14 @@ If you do override this method, make sure to call the parent version as well via
 When the `Controller` is unloading or reloading a module, it will first call that module's `.stop()` method, again with the `reloading` argument set to either `False` or `True` respectively. This method can also be overridden to add custom shutdown functionality.
 
 However, you should not rely solely on this shutdown functionality to save persistent state, as it will not be called if the entire program is exiting. Instead, use it for clean up tasks such as stopping any extra threads the module has started.
+
+### Dynamically loading, reloading, and unloading modules
+
+This functionality is handled by the following methods on the `Controller` instance:
+
+ * `.load_module()` takes fully-qualified module name (aka Python package import path) and attempts to load it.
+ * `.unload_module()` takes a fully-qualified module name and attempts to unload it.
+ * `.reload_module()` takes a fully-qualified module name and attempts to reload it, preserving its position within the module ordering.
+ * `.reload_modules()` takes no arguments and attempts to reload all currently loaded modules, resetting their ordering to whatever is specified in the configuration.
+
+The KitnIRC module [`kitnirc.contrib.admintools`](https://github.com/ayust/kitnirc/blob/master/kitnirc/contrib/admintools.py) provides a basic IRC-based interface for triggering loads, reloads, and unloads of modules. It can be used by adding it to the configuration file's list of modules to load (or manually loading it via code).
