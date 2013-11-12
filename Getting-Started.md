@@ -44,5 +44,21 @@ In almost all cases, you should treat the data stored in these classes as **read
 
 ### The Module `Controller`
 
-The `Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection.
+The `kitnirc.modular.Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection.
 
+#### Creating a `Controller`
+
+A `Controller` is instantiated by passing it a `Client` instance (and usually, a path to a configuration file). Typically the `Controller` is created after the `Client` is created, but before the client's `.connect()` method is called. This ensures that the `Controller` can properly hook into the `Client` object before any IRC events start flowing.
+
+#### Configuration files
+
+While it's possible to create a `Controller` without specifying a configuration file, this results in an empty controller with no modules loaded by default. KitnIRC will automatically load any modules you list in the configuration file, which is in [`ConfigParser`](http://docs.python.org/2/library/configparser.html) format. A simple configuration file might look like this:
+
+    [modules]
+    kitnirc.contrib.healthcheck = 1
+
+Let's break this down a bit:
+
+ * The `[modules]` line defines a *section* of the configuration - in this case, the particular section that the `Controller` looks for to determine which modules to load.
+ * The key `kitnirc.contrib.healthcheck` is the Python import path for the package of the module we want to load.
+ * The value `1` is simply a number that allows us to specify a consistent order in which to load modules, even if the configuration file's lines get reordered. Modules with lower numbers will always be loaded before modules with higher numbers. More than one module may have the same number.
