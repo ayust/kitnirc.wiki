@@ -36,7 +36,7 @@ Arguments:
  * `argument`, either `None` for modes which don't take an argument, or the string argument.
 
 #### `MEMBERS`
-This event fires whenever the member list of a channel changes (regardless of the cause - joins, parts, quits, and kicks all trigger this in addition to a more specific event).
+This event fires whenever the member list of a channel changes (regardless of the cause - joins, parts, quits, and kicks all trigger this in addition to the more specific event). `MEMBERS` always fires after more specific events.
 
 Arguments: `channel` (the channel for which the member list changed, as a `Channel` object)
 
