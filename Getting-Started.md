@@ -26,6 +26,8 @@ A given `Client` has a set of event handlers to which it will dispatch events ba
 
 You can add a new handler for a given event by calling the `add_handler` method on a `Client` instance, passing it the name of the event and a function to call when that event is triggered. Event handler functions are called with the `Client` instance that raised the event as their first argument, followed by zero or more additional arguments depending on which event they are handling. (To look up the exact arguments passed for a given event, see the `COMMAND PARSERS` section of [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py).)
 
+If more than one handler is added for the same event, they will be called in the order in which they were added. If a handler returns a value that is boolean true, no further handlers will be called for that event.
+
 #### Sending commands
 
 `Client` also provides a number of methods for sending commands to the IRC server. The most bare-bones of these is `.send()`, which simply sends a raw line to the server. It will take any number of arguments and automatically join them together with spaces and add a newline at the end before sending the line to the server. (As a sanity check, it will raise an exception if your arguments contain any newlines.)
@@ -39,3 +41,7 @@ A `Client` uses a handful of other classes to encapsulate certain types of data 
 `Host` instances tend to contain one or more `Channel` instances in their `.channels` property; `Channel` instances tend to contain one or more `User` instances in their `.members` property.
 
 In almost all cases, you should treat the data stored in these classes as **read-only**. The values are set automatically by KitnIRC as it keeps track of the state of the connection, and modifying them manually may result in incorrect or duplicate entries.
+
+### The Module `Controller`
+
+The `Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection.
