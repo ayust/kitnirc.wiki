@@ -101,3 +101,9 @@ There's another even easier way to specify event handlers in a module: use the `
 You can customize your module's startup process by overriding its `.start()` method. This method is called by the `Controller` and passed a single argument `reloading`, which is set to `False` if the module is starting for the first time within this `Controller`, or `True` if it is starting up after having been reloaded by the `Controller`.
 
 If you do override this method, make sure to call the parent version as well via `super(YourModuleName, self).start(*args, **kwargs)`.
+
+### Running shutdown logic in a module
+
+When the `Controller` is unloading or reloading a module, it will first call that module's `.stop()` method, again with the `reloading` argument set to either `False` or `True` respectively. This method can also be overridden to add custom shutdown functionality.
+
+However, you should not rely solely on this shutdown functionality to save persistent state, as it will not be called if the entire program is exiting. Instead, use it for clean up tasks such as stopping any extra threads the module has started.
