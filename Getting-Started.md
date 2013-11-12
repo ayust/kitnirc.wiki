@@ -31,3 +31,11 @@ You can add a new handler for a given event by calling the `add_handler` method 
 `Client` also provides a number of methods for sending commands to the IRC server. The most bare-bones of these is `.send()`, which simply sends a raw line to the server. It will take any number of arguments and automatically join them together with spaces and add a newline at the end before sending the line to the server. (As a sanity check, it will raise an exception if your arguments contain any newlines.)
 
 Other methods include most of the common actions you'd expect an IRC bot to do - `.nick()` attempts to change the client's nickname, `.msg()` sends a message to a channel or user, and so on. You can find the full set in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) below the definition of the `.send()` method; all of them have docstrings describing their function.
+
+#### Entity classes
+
+A `Client` uses a handful of other classes to encapsulate certain types of data and provide utility functions related to that data. For instance, the `kitnirc.user.User` instance represents an individual user entity, a `kitnirc.client.Channel` instance represents a channel, and a `kitnirc.client.Host` instance represents a server.
+
+`Host` instances tend to contain one or more `Channel` instances in their `.channels` property; `Channel` instances tend to contain one or more `User` instances in their `.members` property.
+
+In almost all cases, you should treat the data stored in these classes as **read-only**. The values are set automatically by KitnIRC as it keeps track of the state of the connection.
