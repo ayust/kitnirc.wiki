@@ -50,6 +50,20 @@ This even fires whenever a user parts a channel.
 
 Arguments: `actor` (the `User` who parted), `channel` (the `Channel` they left), `message` (the parting message as a string, or an empty string if none).
 
+#### `KICK`
+This event fires when a user is kicked from a channel.
+
+Arguments:
+ * `actor`, the `User` who did the kicking.
+ * `target`, the `User` who was kicked.
+ * `channel`, the `Channel` from which the target was kicked.
+ * `message`, the kick message as a string (or an empty string if none).
+
+#### `QUIT`
+This event fires when a user disconnects from the network.
+
+Arguments: `actor` (the `User` who disconnected), `message` (the quit message as a string, or an empty string if none).
+
 ## Network events
 
 These events are mostly used internally by KitnIRC, but you can also hook into them if you have a specific need. In most cases, however, you shouldn't need to worry about them.
