@@ -13,7 +13,7 @@ The `kitnirc.client.Client` object represents a single IRC connection. To create
 
  1. Instantiate a `Client` object, passing it the host (and optionally, port - default 6667) of the IRC server.
  2. Call the `.connect()` method of the `Client` object, passing it the nick you want to use.
- 3. Eventually, call the `.run()` method of the `Client` object, which will block and process communications to and from the IRC server until `.disconnect()` is called.
+ 3. Eventually, call the `.run()` method of the `Client` object, which will block and process communications to and from the IRC server.
 
 A given `Client` has a set of event handlers to which it will dispatch events based on communications with the IRC server - for instance, the `WELCOME` event is dispatched once the client has joined the IRC server as a valid user. (A list of events can be found in [`client.py`](https://github.com/ayust/kitnirc/blob/master/kitnirc/client.py) - look for the definition of `self.event_handlers`).
 
