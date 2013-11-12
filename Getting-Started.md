@@ -1,4 +1,4 @@
-Welcome! This page is designed for someone who has never used KitnIRC before and wants to get a sense of its general layout and features. It is designed to complement the [example code](https://github.com/ayust/kitnirc/blob/master/example.py) provided within the repository.
+Welcome! This page is designed for someone who has never used KitnIRC before and wants to get a sense of its general layout and functionality. It is designed to complement the [example code](https://github.com/ayust/kitnirc/blob/master/example.py) provided within the repository.
 
 ## Overall Structure
 
