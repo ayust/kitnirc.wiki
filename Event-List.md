@@ -38,7 +38,17 @@ Arguments:
 #### `MEMBERS`
 This event fires whenever the member list of a channel changes (regardless of the cause - joins, parts, quits, and kicks all trigger this in addition to the more specific event). `MEMBERS` always fires _after_ more specific events.
 
-Arguments: `channel` (the channel for which the member list changed, as a `Channel` object)
+Arguments: `channel` (the channel for which the member list changed, as a `Channel` object).
+
+#### `JOIN`
+This even fires whenever a user joins a channel.
+
+Arguments: `actor` (the `User` who joined), `channel` (the `Channel` that was joined).
+
+#### `JOIN`
+This even fires whenever a user parts a channel.
+
+Arguments: `actor` (the `User` who parted), `channel` (the `Channel` they left), `message` (the parting message as a string, or an empty string if none).
 
 ## Network events
 
