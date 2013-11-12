@@ -96,6 +96,8 @@ There's another even easier way to specify event handlers in a module: use the `
         def join_some_channels(self, client):
             client.join("#somechannel")
 
+Module handlers for a given event will be called in the order the modules were loaded (and this ordering is preserved across reloads; newly loaded modules are added to the end by default). As with client event handlers, returning a boolean true value from an event handler will stop further processing of that event by other modules.
+
 ### Running startup logic in a module
 
 You can customize your module's startup process by overriding its `.start()` method. This method is called by the `Controller` and passed a single argument `reloading`, which is set to `False` if the module is starting for the first time within this `Controller`, or `True` if it is starting up after having been reloaded by the `Controller`.
