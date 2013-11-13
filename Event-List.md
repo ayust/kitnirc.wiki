@@ -11,6 +11,20 @@ This event fires when KitnIRC has successfully connected to the IRC server and i
 
 Arguments: `hostmask` (your hostmask as perceived by the IRC network).
 
+### Message-related events
+
+#### `PRIVMSG`
+This event fires whenever a user says something in a channel or private message.
+
+Arguments:
+
+ * `actor`, the `User` who sent the message.
+ * `recipient`, a `User`, `Channel`, or possibly string specifying where the message was sent.
+ * `message`, the message as a string.
+
+#### `NOTICE`
+This event is identical to the `PRIVMSG` event, except that it triggers for notices instead.
+
 ### User/Channel-related events
 
 #### `TOPIC`
