@@ -64,6 +64,14 @@ This event fires when a user disconnects from the network.
 
 Arguments: `actor` (the `User` who disconnected), `message` (the quit message as a string, or an empty string if none).
 
+#### `INVITE`
+This event fires when a user is invited to a channel.
+
+Arguments:
+ * `actor`, a string specifying who or what sent the invite.
+ * `target`, a string specifying who or what was invited.
+ * `channel`, the name of the channel for which the invite was sent, as a string.
+
 ## Network events
 
 These events are mostly used internally by KitnIRC, but you can also hook into them if you have a specific need. In most cases, however, you shouldn't need to worry about them.
