@@ -11,13 +11,6 @@ This event fires when KitnIRC has successfully connected to the IRC server and i
 
 Arguments: `hostmask` (your hostmask as perceived by the IRC network).
 
-### Informational events
-
-#### `MOTD`
-This event fires when the entire text of the server's Message of the Day has been received. Servers often send their MOTDs automatically upon connection, and also in response to an MOTD command.
-
-Arguments: `motd` (the full text of the MOTD as a single string).
-
 ### User/Channel-related events
 
 #### `TOPIC`
@@ -76,6 +69,18 @@ Arguments:
  * `actor`, a string specifying who or what sent the invite.
  * `target`, a string specifying who or what was invited.
  * `channel`, the name of the channel for which the invite was sent, as a string.
+
+### Informational events
+
+#### `MOTD`
+This event fires when the entire text of the server's Message of the Day has been received. Servers often send their MOTDs automatically upon connection, and also in response to an MOTD command.
+
+Arguments: `motd` (the full text of the MOTD as a single string).
+
+#### `WHOIS`
+This event fires when a response is received for a WHOIS query. KitnIRC automatically aggregates all of the information from the response into a single dictionary object with keys for each type of information from the response.
+
+Arguments: `response` (a dictionary containing the information from the response).
 
 ## Network events
 
