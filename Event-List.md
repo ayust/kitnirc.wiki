@@ -60,15 +60,15 @@ Arguments: `actor` (the `User` who disconnected), `message` (the quit message as
 #### `INVITE`
 This event fires when a user is invited to a channel.
 
-#### `NICK`
-This event fires when a user changes their nick.
-
-Arguments: `old_nick` (the old nick, as a string), `new_nick` (the new nick, as a string).
-
 Arguments:
  * `actor`, a string specifying who or what sent the invite.
  * `target`, a string specifying who or what was invited.
  * `channel`, the name of the channel for which the invite was sent, as a string.
+
+#### `NICK`
+This event fires when a user changes their nick.
+
+Arguments: `old_nick` (the old nick, as a string), `new_nick` (the new nick, as a string).
 
 ### Informational events
 
