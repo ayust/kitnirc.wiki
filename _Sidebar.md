@@ -1,7 +1,7 @@
 [[Getting Started]]
 
-### KitnIRC Features
+**KitnIRC Features**
 - [[SSL Connections]]
 
-### References
+**References**
 - [[Event List]]
