@@ -2,15 +2,15 @@ KitnIRC uses an event system to run code when certain things occur. These events
 
 ***
 
-**[Logical events](#logical-events)**
-- Connection: [`WELCOME`](#welcome)
-- Message: [`PRIVMSG`](#privmsg) [`NOTICE`](#notice)
-- User/Channel: [`TOPIC`](#topic) [`MODE`](#mode) [`MEMBERS`](#members) [`JOIN`](#join) [`PART`](#part) [`KICK`](#kick) [`QUIT`](#quit) [`INVITE`](#invite) [`NICK`](#nick)
-- Informational: [`MOTD`](#motd) [`WHOIS`](#whois)
+**[Logical events](Event-List#logical-events)**
+- Connection: [`WELCOME`](Event-List#welcome)
+- Message: [`PRIVMSG`](Event-List#privmsg) [`NOTICE`](Event-List#notice)
+- User/Channel: [`TOPIC`](Event-List#topic) [`MODE`](Event-List#mode) [`MEMBERS`](Event-List#members) [`JOIN`](Event-List#join) [`PART`](Event-List#part) [`KICK`](Event-List#kick) [`QUIT`](Event-List#quit) [`INVITE`](Event-List#invite) [`NICK`](Event-List#nick)
+- Informational: [`MOTD`](Event-List#motd) [`WHOIS`](Event-List#whois)
 
-**[Network events](#network-events)**
-- Connection: [`PASSWORD`](#password) [`CONNECTED`](#connected)
-- Traffic: [`LINE`](#line) [`RAWLINE`](#rawline)
+**[Network events](Event-List#network-events)**
+- Connection: [`PASSWORD`](Event-List#password) [`CONNECTED`](Event-List#connected)
+- Traffic: [`LINE`](Event-List#line) [`RAWLINE`](Event-List#rawline)
 
 ***
 
