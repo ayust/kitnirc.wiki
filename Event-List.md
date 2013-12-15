@@ -1,5 +1,20 @@
 KitnIRC uses an event system to run code when certain things occur. These events specific to KitnIRC but often linked to corresponding IRC events. There are two types of events that KitnIRC uses: high-level logical events, and low-level network events.
 
+***
+
+**[Logical events](#logical-events)**
+- Connection: [`WELCOME`](#welcome)
+- Message: [`PRIVMSG`](#privmsg) [`NOTICE`](#notice)
+- User/Channel: [`TOPIC`](#topic) [`MODE`](#mode) [`MEMBERS`](#members) [`JOIN`](#join) [`PART`](#part) [`KICK`](#kick) [`QUIT`](#quit) [`INVITE`](#invite) [`NICK`](#nick)
+- Informational: [`MOTD`](#motd) [`WHOIS`](#whois)
+
+**[Network events](#network-events)**
+- Connection: [`PASSWORD`](#password) [`CONNECTED`](#connected)
+- Traffic: [`LINE`](#line) [`RAWLINE`](#rawline)
+
+***
+
+
 ## Logical events
 
 These events are the bread and butter of KitnIRC. They represent the kinds of things to which a typical IRC-using application might want to respond.
@@ -100,7 +115,7 @@ Arguments: `response` (a dictionary containing the information from the response
 
 These events are mostly used internally by KitnIRC, but you can also hook into them if you have a specific need. In most cases, however, you shouldn't need to worry about them.
 
-### Connection-related events
+### Network connection-related events
 
 #### `PASSWORD`
 This event fires when it's time for KitnIRC to potentially supply a password to the IRC server as part of its connection process (the IRC `PASS` command). It allows modules to supply this password (e.g. from a configuration file) rather than having it passed in as part of the `.connect()` call. If any `PASSWORD` handler returns a boolean true value, KitnIRC will assume a `PASS` command has been issued by the handler and will not send another. (Example usage: [`kitnirc.contrib.foonetic`](https://github.com/ayust/kitnirc/blob/master/kitnirc/contrib/foonetic.py#L24).)
