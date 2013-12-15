@@ -1,26 +1,7 @@
-- [Logical events][]
- - [Connection-related events][]
-  - [`WELCOME`][]
- - [Message-related events][]
-  - [`PRIVMSG`][]
-  - [`NOTICE`][]
- - [User/Channel-related events][]
-  - [`TOPIC`][]
-  - [`MODE`][]
-  - [`MEMBERS`][]
-  - [`JOIN`][]
-  - [`PART`][]
-  - [`KICK`][]
-  - [`QUIT`][]
-  - [`INVITE`][]
-  - [`NICK`][]
- - [Informational events][]
-  - [`MOTD`][]
-  - [`WHOIS`][]
-- [Network events][]
- - [Connection-related events][]
-  - [`PASSWORD`][]
-  - [`CONNECTED`][]
- - [Traffic-related events][]
-  - [`LINE`][]
-  - [`RAWLINE`][]
+**[[Getting Started]]**
+
+**KitnIRC Features**
+- [[SSL Connections]]
+
+**References**
+- [[Event List]]
