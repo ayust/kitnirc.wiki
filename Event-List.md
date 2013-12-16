@@ -1,4 +1,4 @@
-KitnIRC uses an event system to run code when certain things occur. These events specific to KitnIRC but often linked to corresponding IRC events. There are two types of events that KitnIRC uses: high-level logical events, and low-level network events.
+KitnIRC uses an event system to run code when certain things occur. These events specific to KitnIRC but often linked to corresponding IRC events. There are two types of events that KitnIRC uses: high-level logical events, and low-level network events. The module system also has events that are used only when working with modules.
 
 ***
 
@@ -11,6 +11,9 @@ KitnIRC uses an event system to run code when certain things occur. These events
 **[Network events](Event-List#network-events)**
 - Connection: [`PASSWORD`](Event-List#password) [`CONNECTED`](Event-List#connected)
 - Traffic: [`LINE`](Event-List#line) [`RAWLINE`](Event-List#rawline)
+
+**[Module events](Event-List#module-events)**
+- Initialization: [`STARTUP`](Event-List#startup)
 
 ***
 
@@ -138,3 +141,16 @@ Arguments: `line` (the content of the line).
 This event fires any time a complete line of IRC protocol traffic is received and KitnIRC doesn't have any defined way to handle it (for instance, if the IRC server implements a superset of the standard IRC features, the extra functionality probably won't be handled by KitnIRC). You can listen for this event to write your own handlers for these responses, up to and including dispatching your own events.
 
 Arguments: `line` (the content of the line).
+
+## Module events
+
+These events are dispatched by a `Controller` to its `Module` instances. If you're not using KitnIRC's module system, you don't need to care about them.
+
+### Initialization-related events
+
+#### `STARTUP`
+This event fires when the controller has finished its startup (i.e. at the end of the controller's `.start()` method). All modules are guaranteed to be finished loading at this point, and the controller is listening for and dispatching events.
+
+If your module needs to initialize certain functionality based on dispatching events to other modules (e.g. crons), it should do that in a handler for this event.
+
+Arguments: none.
