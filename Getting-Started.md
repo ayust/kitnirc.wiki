@@ -44,7 +44,7 @@ In almost all cases, you should treat the data stored in these classes as **read
 
 ## The Module `Controller`
 
-The `kitnirc.modular.Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection.
+The `kitnirc.modular.Controller` (and its associated `Module` interface) provides a means to have many different independently-(re)loadable pieces of functionality that all interact with the same connection. You don't have to use the `Controller` or modules if you don't want to - the `Client` handles all basic IRC functionality. Modules are just there as an extra helper.
 
 ### Creating a `Controller`
 
